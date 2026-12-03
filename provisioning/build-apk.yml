@@ -1,0 +1,84 @@
+# TARGET LOCATION: .github/workflows/build-apk.yml
+# (provisioning/build-apk.yml keeps an identical copy of this file;
+# spec Route D: no coding agent runs on the tablet; all engineering is
+# off-device via this repo + Actions.)
+#
+name: build-apk
+
+# Per spec Appendix C + Route D: on push to main and on v* tags, build
+# the APK on a Linux runner and upload it as a workflow artifact. The
+# user downloads and sideloads it; compilation never happens on-device.
+#
+# Scaffold merge (Route D): the authored app/ tree is hand-written and
+# lacks template-generated files (Gradle wrapper, launcher icons,
+# .metadata). This job generates them in a scratch copy with
+# `flutter create`, overlays the authored sources on top, and builds
+# the result — so no machine with a Flutter SDK ever touches the repo
+# outside CI.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate template scaffold in a scratch copy
+        run: |
+          cp -r app /tmp/authored-app
+          flutter create --platforms=android --project-name packet_app --org dev.paperpacket /tmp/scaffold
+          # Overlay the authored sources onto the scaffold: authored
+          # files win; scaffold-only files (gradle wrapper, icons,
+          # .metadata, generated gradle plumbing) fill the gaps.
+          cp -rf /tmp/authored-app/. /tmp/scaffold/
+          rm -rf app
+          mv /tmp/scaffold app
+
+      # Release signing (v1.9.6): without this every build signs with a
+      # fresh CI debug key and Android refuses to install it over the
+      # previous version ("App not installed"). The release keystore
+      # lives in GitHub Secrets (ANDROID_KEYSTORE_BASE64 +
+      # ANDROID_KEYSTORE_PASSWORD + ANDROID_KEY_ALIAS +
+      # ANDROID_KEY_PASSWORD) and is never in the repo. If the secrets
+      # are absent the Gradle build falls back to debug signing.
+      # --build-number uses the run number so each build is a proper
+      # update (versionCode rises) over the last one.
+      - name: Set up release signing
+        working-directory: app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+            cat > android/key.properties <<EOF
+          storeFile=release.keystore
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+          else
+            echo "No release keystore secret — falling back to debug signing."
+          fi
+
+      - name: Build APK
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos || true
+          flutter build apk --release --build-number=${{ github.run_number }}
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: packet-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk

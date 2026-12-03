@@ -1,0 +1,42 @@
+# Work data — never in this repo (spec section 13)
+*.m4a
+*.wav
+*.mp3
+/packets/
+/data/
+/Inbox/
+/Outbox/
+TabletPacket/
+
+# Local / agent state
+*.local
+.env
+*.muse-github-snapshot-sync.json
+
+# Flutter / Dart
+.dart_tool/
+build/
+*.iml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Signing / secrets — never in this repo
+*.keystore
+*.jks
+key.properties
+local.properties
+config.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.env.*
+
+# Build outputs / caches
+*.apk
+__pycache__/
+*.py[cod]
+.pytest_cache/

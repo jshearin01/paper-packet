@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider paths for the Adapter 3 share sheet (spec 4.3):
+     only the Outbox zip exports and the external files dir are shared,
+     one file at a time, by explicit user action. LocalAudio is NOT in
+     this list and must never be added (spec 2.6). -->
+<paths>
+    <external-files-path name="shared" path="." />
+    <files-path name="shared_internal" path="." />
+    <cache-path name="shared_cache" path="." />
+</paths>

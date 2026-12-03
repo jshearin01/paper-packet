@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext is denied everywhere. Packet's only network job is its
+     OneDrive/Microsoft sync window (spec 5.3); no coding agent runs
+     on the tablet (Route D), so no other app's traffic is routed
+     through this app. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

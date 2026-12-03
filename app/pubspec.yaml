@@ -1,0 +1,59 @@
+name: paper_packet
+description: >-
+  Packet — offline PM work system for the TCL NXTPAPER 11 Gen 2.
+  Reads packets from a local folder, captures attached voice notes,
+  transcribes them on-device (sherpa-onnx), and assembles text-only
+  return packages. See ../spec/BUILD-SPEC.md.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+# Dependency policy (spec 2.7 L1, Helio G80): lean on purpose. Every
+# dependency must earn its place; no state-management or UI frameworks.
+dependencies:
+  flutter:
+    sdk: flutter
+  # App-private + external storage locations for the TabletPacket tree.
+  path_provider: ^2.1.5
+  # Item/note metadata and state (spec 3.4). sqflite over drift: no
+  # code generation step, which keeps CI simple — see DEVELOPMENT.md.
+  sqflite: ^2.4.1
+  path: ^1.9.1
+  # SHA-256 for manifest verification (spec 8.3).
+  crypto: ^3.0.6
+  # Optional .zip export of a single return package for the Outlook
+  # email adapter (spec 4.3). Packages on disk are folders; this is only
+  # a transport convenience.
+  archive: ^4.0.7
+  # Voice capture (.wav PCM — see recorder_service.dart for why) and
+  # inline playback with speed control (spec 6.4).
+  record: ^6.1.2
+  audioplayers: ^6.5.1
+  # On-device speech recognition (spec 10). The only model in the app.
+  sherpa_onnx: ^1.12.5
+  # On-device handwriting recognition (spec 6.3, v1.9.8): ML Kit digital
+  # ink reads pen strokes into text; the model downloads once, then
+  # works offline. Pinned at 0.15.0 — 0.16.x needs Flutter >= 3.44.
+  google_mlkit_digital_ink_recognition: ^0.15.0
+  # On-device PDF rasterisation for the Personal packet builder
+  # (item 9): pdfrx renders pages to PNG and extracts text with
+  # character bounding boxes, via PDFium. Pinned EXACTLY at 2.4.7 —
+  # it pulls pdfrx_engine 0.4.5, which fixes the nullable PdfFileCache
+  # access that made engine 0.3.9 (via pdfrx 2.2.24) fail compilation
+  # under Dart 3.14. 2.4.7 needs Dart >= 3.10 / Flutter >= 3.38;
+  # 3.x needs Flutter >= 3.50 / Dart 3.14 plus a migration, and a
+  # caret range would drift onto it. Do not bump without re-checking
+  # the pub.dev constraints the way the mlkit pin above was checked.
+  pdfrx: 2.4.7
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

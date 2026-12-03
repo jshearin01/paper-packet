@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plain white launch theme: the app is a high-contrast B/W ink
+         surface (spec 6.1). No splash branding, no animation. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+    <string name="device_admin_description">Packet enforces the offline-work whitelist on this tablet (Build Spec section 5): it suspends non-allowlisted apps, runs the per-app firewall, and gates Maintenance Mode behind a PIN.</string>
+</resources>
