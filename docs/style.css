@@ -176,7 +176,7 @@ code {
 /* ---------- Loop ---------- */
 
 .loop-steps {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 0;
 }
 .loop-step {
   display: flex; align-items: center; gap: 12px; text-align: left;
@@ -205,16 +205,11 @@ code {
 .loop-detail li { margin: 4px 0; }
 .loop-detail li::marker { color: var(--teal); }
 
-.runbook { margin-top: 40px; }
-.runbook h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 14px; }
-.runbook-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.runbook-list li {
-  display: grid; grid-template-columns: 74px 1fr; gap: 16px;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px;
-}
-.runbook-list time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--teal-deep); }
-.runbook-list p { margin: 0; color: var(--ink-soft); }
-.runbook-list strong { color: var(--ink); }
+/* ---------- Under the hood ---------- */
+
+.underhood-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; font-weight: 600; }
+.underhood-links a { text-decoration: none; border-bottom: 2px solid var(--teal); }
+.underhood-links a:hover { color: var(--teal-deep); }
 
 /* ---------- Cards ---------- */
 
@@ -318,49 +313,6 @@ code {
 }
 .package-note { font-size: 14px; color: var(--ink-soft); margin: 10px 0 0; }
 
-/* ---------- Transcription ---------- */
-
-.engines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
-.engine {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px; box-shadow: var(--shadow);
-}
-.engine h3 { font-family: var(--font-display); font-size: 19px; margin: 0 0 4px; }
-.engine-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
-.engine p:last-child { margin: 0; color: var(--ink-soft); font-size: 15px; }
-
-.ladder { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); }
-.ladder h3, .never h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 12px; }
-.ladder-list { margin: 0; padding-left: 22px; color: var(--ink-soft); }
-.ladder-list li { margin: 7px 0; }
-.ladder-list strong { color: var(--ink); }
-.ladder-note { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-soft); }
-
-.never { margin-top: 16px; background: #fdf3f2; border: 1px solid #efd2cf; border-radius: var(--radius); padding: 24px 26px; }
-.never ul { margin: 0; padding-left: 22px; color: var(--ink-soft); }
-.never li { margin: 6px 0; }
-.never li::marker { color: var(--red); }
-
-/* ---------- Anatomy ---------- */
-
-.anat-tabs { display: flex; gap: 8px; margin-bottom: 0; }
-.anat-tab {
-  font: inherit; font-weight: 600; cursor: pointer; padding: 11px 18px;
-  border: 1px solid var(--line); border-bottom: none; border-radius: 10px 10px 0 0;
-  background: var(--paper-deep); color: var(--ink-soft);
-}
-.anat-tab.is-active { background: #20241f; color: #f4f1e8; border-color: #20241f; }
-.anat-panel pre {
-  margin: 0; padding: 24px 26px; overflow-x: auto;
-  background: #20241f; color: #e8e4d8; border-radius: 0 var(--radius) var(--radius) var(--radius);
-  font-family: var(--font-mono); font-size: 14px; line-height: 1.6;
-}
-.anat-panel code { background: none; padding: 0; color: inherit; }
-
-.anatomy-facts { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.anatomy-facts li { border-top: 3px solid var(--teal); padding-top: 12px; color: var(--ink-soft); font-size: 16px; }
-.anatomy-facts strong { color: var(--ink); }
-
 /* ---------- Download / status / OSS ---------- */
 
 .download-card {
@@ -412,9 +364,8 @@ code {
 
 @media (max-width: 900px) {
   .cards { grid-template-columns: 1fr 1fr; }
-  .engines { grid-template-columns: 1fr 1fr; }
   .demo-grid { grid-template-columns: 1fr; }
-  .anatomy-facts { grid-template-columns: 1fr; }
+  .loop-steps { grid-template-columns: repeat(3, 1fr); }
   .download-card { grid-template-columns: 1fr; }
   .status-grid { grid-template-columns: 1fr; }
   .hero-facts { grid-template-columns: 1fr; gap: 14px; }
@@ -434,7 +385,6 @@ code {
   body { font-size: 16px; }
   .section { padding: 54px 0; }
   .hero { padding: 56px 0 48px; }
-  .cards, .engines, .oss-links { grid-template-columns: 1fr; }
+  .cards, .oss-links { grid-template-columns: 1fr; }
   .loop-steps { grid-template-columns: 1fr 1fr; }
-  .runbook-list li { grid-template-columns: 1fr; gap: 4px; }
 }

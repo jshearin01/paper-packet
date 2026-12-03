@@ -38,42 +38,51 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- Lifecycle stepper ---------- */
+  /* ---------- Day stepper ---------- */
   var LOOP_STEPS = [
     {
-      title: "1 · Build — on the PC, from a confirmed scope",
-      body: "The PC companion assembles the packet from an item list the user has confirmed — nothing is built on an assumed scope. Documents become PDFs, page images, and text extracts, and the manifest records a SHA-256 for every file.",
+      title: "1 · Morning batch — 08:30, about 20 minutes",
+      body: "Start with the day's top three from memory, on a blank page, before opening any device. Then one short PC batch: any late returns are filed and shown verbatim, today's packet is confirmed — never built on an assumed scope — and synced to the tablet. Airplane mode on. Laptop closed.",
       meta: [
-        "Capped at 100 pages and 50 MB, counting everything delivered",
-        "Item 0 carries the previous block's notes, verbatim",
-        "A single packet_bundle.zip is written for verified import"
+        "Returns presented verbatim; only tasks you confirm are acted on",
+        "The packet is confirmed with you before anything is built",
+        "The tablet is verified on the tablet before the laptop closes"
       ]
     },
     {
-      title: "2 · Sync — OneDrive, verified both ways",
-      body: "In the Work profile, packets move through OneDrive: the PC writes to the TabletPacket/Out folder and the app imports through Android's Storage Access Framework, with checksum verification before anything is imported. A Downloads import/export fallback covers tablets where OneDrive does not appear in the system file picker.",
-      meta: [
-        "Bundle bytes verified against the manifest before unzipping",
-        "Failed imports delete the staging copy and import nothing",
-        "Works without Zscaler — OneDrive on the tablet does not need the VPN"
-      ]
-    },
-    {
-      title: "3 · Read & annotate — offline, on the tablet",
-      body: "The reader shows pre-rendered page images, so page turns stay fast on modest hardware. Notes can be anchored to a specific sentence, written in pen, typed, or spoken. Voice notes are transcribed on the tablet — the audio itself never leaves the device.",
+      title: "2 · Morning block — offline, on the tablet",
+      body: "Read, annotate, and record voice notes attached to the item — and the exact sentence — they belong to. The transcription queue runs in the background on the tablet while you keep working. A question that occurs mid-block goes in the packet margins or becomes a \u201CQuestion:\u201D voice note, not a reason to open the laptop.",
       meta: [
         "Pen, typed, and voice notes; handwriting-to-text on the stylus pad",
-        "Quick Note for thoughts that arrive away from a packet",
-        "Meeting Mode for live capture with page and star markers"
+        "Close items with a one-sentence decision note",
+        "Quick Notes capture thoughts that arrive away from a packet"
       ]
     },
     {
-      title: "4 · Return — text only, filed verbatim",
-      body: "Finished work is assembled in the Outbox as text-only return packages — transcripts and typed notes, never audio — and sent back to the PC's TabletPacket/In folder. The PC companion files complete packages, presents them verbatim, and rejects any package containing audio.",
+      title: "3 · Midday batch — 12:30, about 15 minutes",
+      body: "Check the transcription queue is empty — notes still transcribing stay on the tablet for the next return, never returned as audio — then sync the return back. It is filed verbatim, and last block's notes become the first item of the next packet, so the thinking continues. Confirm the next packet's scope, build it, sync, airplane mode on, laptop closed.",
       meta: [
-        "Complete only when every listed file is present with stable size",
-        "Incomplete packages contribute IDs and missing-file status only — never partial text",
-        "Unconfirmed proposals carry forward, labelled, until resolved"
+        "Last block's notes open the next packet, verbatim",
+        "Unconfirmed proposals carry forward, labelled as unconfirmed",
+        "A batch that runs long is still one batch: smaller packet, not a fourth batch"
+      ]
+    },
+    {
+      title: "4 · Afternoon block — offline, on the tablet",
+      body: "The same as the morning: read, annotate, record, close items. Meetings are joined in Teams; Packet's Meeting Mode sits alongside for the agenda and star marks, and debriefs are recorded straight after each meeting.",
+      meta: [
+        "Outlook and Teams are opened deliberately, not grazed",
+        "Meeting debriefs recorded straight after each meeting",
+        "Syncs happen plugged in, on 5 GHz, with the charger at the batch desk"
+      ]
+    },
+    {
+      title: "5 · Evening batch — 16:30, about 20–30 minutes",
+      body: "Sync the return and file it verbatim, as at midday. Then type the final decisions — written by hand or dictated and transcribed on the tablet earlier — into the work systems yourself: re-typing and re-reading are features, not waste. Triage any remaining Quick Notes, and optionally build an evening packet, or leave the returns for tomorrow's first packet.",
+      meta: [
+        "Outward sends need their own yes on the exact final content",
+        "Final decisions typed into work systems by you",
+        "Evening packet optional; returns can wait for tomorrow"
       ]
     }
   ];
@@ -239,21 +248,4 @@
   }
 
   renderNotes();
-
-  /* ---------- Anatomy tabs ---------- */
-  var anatTabs = document.querySelectorAll(".anat-tab");
-  var panels = { pc: document.getElementById("anat-pc"), tablet: document.getElementById("anat-tablet") };
-  anatTabs.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-tab");
-      anatTabs.forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-      Object.keys(panels).forEach(function (k) {
-        if (panels[k]) panels[k].hidden = k !== key;
-      });
-    });
-  });
 })();

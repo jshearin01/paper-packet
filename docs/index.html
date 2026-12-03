@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Packet — the tablet that behaves like paper</title>
-<meta name="description" content="Packet is an offline-first work system built around a tablet that behaves like paper. A PC builds the day's work into a packet; the tablet reads and annotates it offline, and the finished work comes back as text.">
+<title>Packet — deep work on paper, thinking that stays yours</title>
+<meta name="description" content="Packet is an offline-first work system built around a tablet that behaves like paper. Three short computer batches a day; between them, deep work with pen and paper, and notes that come back as text anchored to the exact sentence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,11 +23,10 @@
     <nav class="site-nav" aria-label="Sections">
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#loop">How it works</a></li>
-        <li><a href="#principles">Principles</a></li>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#day">A day</a></li>
         <li><a href="#demo">Demo</a></li>
-        <li><a href="#transcription">Transcription</a></li>
-        <li><a href="#anatomy">Packet anatomy</a></li>
+        <li><a href="#privacy">Privacy</a></li>
         <li><a href="#download">Download</a></li>
         <li><a href="#opensource">Open source</a></li>
       </ul>
@@ -41,11 +40,11 @@
   <section class="hero" id="top">
     <div class="wrap">
       <p class="eyebrow">Offline-first work system &middot; v1.9.24 &middot; MIT licensed</p>
-      <h1>The tablet that behaves like&nbsp;paper.</h1>
-      <p class="lede">A PC builds the day&rsquo;s work into a <em>packet</em>. The tablet reads and annotates it offline &mdash; pen notes, typed notes, and voice notes transcribed on the device &mdash; and the finished work comes back as text. Between short PC batches, the tablet needs no computer, no internet, and no AI thinking about the work.</p>
+      <h1>Think on paper. Keep the thinking yours.</h1>
+      <p class="lede">Packet gives you the day&rsquo;s work on a matte tablet, away from the computer, the feeds, and any AI doing the thinking for you. Read, mark up, and speak your notes with pen and paper. What comes back is your own words, as text, anchored to the exact sentence they were about &mdash; and nothing else.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#download">Download the APK</a>
-        <a class="btn btn-ghost" href="https://github.com/jshearin01/paper-packet" target="_blank" rel="noopener">View the code</a>
+        <a class="btn btn-ghost" href="#day">How the day works</a>
       </div>
       <dl class="hero-facts">
         <div><dt>Device</dt><dd>Android tablet &middot; built for the TCL NXTPAPER 11 Gen&nbsp;2</dd></div>
@@ -55,17 +54,40 @@
     </div>
   </section>
 
-  <!-- THE OFFLINE LOOP -->
-  <section class="section" id="loop">
+  <!-- THE PROBLEM -->
+  <section class="section" id="problem">
     <div class="wrap">
-      <h2 class="section-title reveal">The offline loop</h2>
-      <p class="section-intro reveal">The day runs in three short PC batches &mdash; morning, midday, evening. Between batches, all reading, annotation, and note-taking happens offline on the tablet. Select a step to see what happens in it.</p>
+      <h2 class="section-title reveal">The computer never lets you finish a thought.</h2>
+      <p class="section-intro reveal">Continuous computer use keeps pulling you back to the screen &mdash; another tab, another feed, another tool ready to summarise, draft, recommend, or decide for you. The more reflexive that help becomes, the less the judgment stays yours. Packet was built for someone reducing AI use on purpose: it replaces continuous computer use with three short, deliberate computer batches a day, and the thinking in between happens offline, on paper, in your own words.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>One thing at a time</h3>
+          <p>Each offline block gets a single ordered packet: schedule, documents, tickets, email threads, data, and blank thinking space. The laptop stays closed outside the batches.</p>
+        </article>
+        <article class="card reveal">
+          <h3>No borrowed thinking</h3>
+          <p>Packet never summarises, drafts, recommends, prioritises, or extracts meaning you did not explicitly dictate. A feature that thinks for you would violate the product, even if you could turn it off.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Your words, not a summary</h3>
+          <p>The system preserves your words verbatim. It never compresses them into a summary for you to read instead of your own notes &mdash; re-reading and re-typing your decisions are part of the work, not waste to automate away.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <div class="loop-steps reveal" aria-label="Packet lifecycle steps">
-        <button class="loop-step is-active" aria-pressed="true" data-step="0"><span class="loop-num">1</span><span class="loop-label">Build <small>PC &middot; ~08:30</small></span></button>
-        <button class="loop-step" aria-pressed="false" data-step="1"><span class="loop-num">2</span><span class="loop-label">Sync <small>OneDrive &middot; SAF</small></span></button>
-        <button class="loop-step" aria-pressed="false" data-step="2"><span class="loop-num">3</span><span class="loop-label">Read &amp; annotate <small>Tablet &middot; offline</small></span></button>
-        <button class="loop-step" aria-pressed="false" data-step="3"><span class="loop-num">4</span><span class="loop-label">Return <small>Text only</small></span></button>
+  <!-- A DAY -->
+  <section class="section section-tint" id="day">
+    <div class="wrap">
+      <h2 class="section-title reveal">A day in three batches</h2>
+      <p class="section-intro reveal">Before the first batch, write the day&rsquo;s top three from memory on a blank page, before opening any device. Then the computer appears three times &mdash; briefly &mdash; and the rest of the day belongs to the tablet. Select a part of the day to see how it runs.</p>
+
+      <div class="loop-steps reveal" aria-label="Parts of the day">
+        <button class="loop-step is-active" aria-pressed="true" data-step="0"><span class="loop-num">1</span><span class="loop-label">Morning batch <small>08:30 &middot; ~20 min</small></span></button>
+        <button class="loop-step" aria-pressed="false" data-step="1"><span class="loop-num">2</span><span class="loop-label">Morning block <small>Offline &middot; tablet</small></span></button>
+        <button class="loop-step" aria-pressed="false" data-step="2"><span class="loop-num">3</span><span class="loop-label">Midday batch <small>12:30 &middot; ~15 min</small></span></button>
+        <button class="loop-step" aria-pressed="false" data-step="3"><span class="loop-num">4</span><span class="loop-label">Afternoon block <small>Offline &middot; tablet</small></span></button>
+        <button class="loop-step" aria-pressed="false" data-step="4"><span class="loop-num">5</span><span class="loop-label">Evening batch <small>16:30 &middot; ~20&ndash;30 min</small></span></button>
       </div>
 
       <div class="loop-detail reveal" id="loopDetail" aria-live="polite">
@@ -73,57 +95,36 @@
         <p id="loopBody"></p>
         <ul id="loopMeta"></ul>
       </div>
-
-      <div class="runbook reveal">
-        <h3>The daily runbook</h3>
-        <ol class="runbook-list">
-          <li><time>08:30</time><p><strong>Batch 1, about 20 minutes.</strong> File any late returns, confirm the first packet&rsquo;s item list and scope, build it, sync the tablet, verify it on the tablet, airplane mode on, laptop closed.</p></li>
-          <li><time>12:30</time><p><strong>Batch 2, about 15 minutes.</strong> Check the transcription queue is empty, sync the return, file the notes verbatim. The last block&rsquo;s notes become the next packet&rsquo;s item 0, automatically.</p></li>
-          <li><time>16:30</time><p><strong>Batch 3, about 20&ndash;30 minutes.</strong> Sync the return, file the notes, type final decisions into work systems yourself, triage any remaining Quick Notes, optionally build an evening packet.</p></li>
-        </ol>
-      </div>
     </div>
   </section>
 
-  <!-- PRINCIPLES -->
-  <section class="section section-tint" id="principles">
+  <!-- WHAT COMES BACK -->
+  <section class="section" id="returns">
     <div class="wrap">
-      <h2 class="section-title reveal">Built on a few hard rules</h2>
-      <p class="section-intro reveal">These are not settings. They are the design &mdash; enforced by the code, not by willpower.</p>
+      <h2 class="section-title reveal">What comes back is yours, word for word.</h2>
+      <p class="section-intro reveal">Finished work returns to the PC as text only: transcripts, annotations, and the decisions and action items you dictated explicitly. The voice recordings themselves never leave the tablet. Nothing is summarised, cleaned up, or re-ordered on the way back &mdash; and no second pass, on any machine, ever replaces the transcript you made or edited.</p>
       <div class="cards">
         <article class="card reveal">
-          <h3>Offline first</h3>
-          <p>Reading, annotating, and note-taking never need a connection. The tablet works in airplane mode all day; the PC batches are the only online moments.</p>
+          <h3>Anchored to the exact sentence</h3>
+          <p>Tap a sentence to attach a note to that exact span. The anchor carries the verbatim sentence and its block location, so a note always knows what it was about &mdash; even if rendering or pagination differs later.</p>
         </article>
         <article class="card reveal">
-          <h3>Audio never leaves the tablet</h3>
-          <p>Voice recordings live only in the tablet&rsquo;s local audio folder. Returns are text transcriptions only &mdash; the PC companion rejects any package containing audio.</p>
+          <h3>Verbatim, never summarised</h3>
+          <p>Transcripts keep the engine&rsquo;s punctuation and your wording as spoken, fillers included. Your edit pass is where wording is finalised; the edited version is the final version.</p>
         </article>
         <article class="card reveal">
-          <h3>Transcription on-device only</h3>
-          <p>Every voice note is transcribed on the tablet, offline, through sherpa-onnx. There is no PC transcription tier and no cloud tier. Not for processing, not in a return.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Anchored notes</h3>
-          <p>Tap a sentence to attach a note to that exact span. The anchor carries the verbatim sentence and its block location, so a note always knows what it was about.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Work and Personal stay separate</h3>
-          <p>Two fully separate data sets &mdash; own database, config, and packet folder each. Personal is local-only by design and never offers OneDrive, so personal packets can never land in the work OneDrive.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Code only, never work data</h3>
-          <p>The repository holds code and the spec. No packets, documents, audio, transcripts, or anything from an employer system ever enters it.</p>
+          <h3>Thinking that carries forward</h3>
+          <p>Your own notes come back verbatim at the front of the next packet, so thinking continues across blocks instead of restarting. Unconfirmed proposals carry forward too, labelled as unconfirmed, until you resolve them.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- DEMO -->
-  <section class="section" id="demo">
+  <section class="section section-tint" id="demo">
     <div class="wrap">
-      <h2 class="section-title reveal">Try the core idea</h2>
-      <p class="section-intro reveal">An interactive mockup of the reader and the anchored-note flow &mdash; an illustration, not a screenshot of the app. Tap a sentence to anchor a note to it, write the note, and see what the return package carries home.</p>
+      <h2 class="section-title reveal">See a note land on the exact sentence</h2>
+      <p class="section-intro reveal">An interactive mockup of the reader and the anchored-note flow &mdash; an illustration, not a screenshot of the app. Tap a sentence to anchor a note to it, write the note, and see what the return package carries home: text only, with the recording staying on the tablet.</p>
 
       <div class="demo-grid reveal">
         <div class="tablet" role="region" aria-label="Illustrated tablet reader mockup">
@@ -166,114 +167,55 @@
     </div>
   </section>
 
-  <!-- TRANSCRIPTION -->
-  <section class="section section-tint" id="transcription">
+  <!-- PRIVACY -->
+  <section class="section" id="privacy">
     <div class="wrap">
-      <h2 class="section-title reveal">Transcription, without the cloud</h2>
-      <p class="section-intro reveal">Voice notes are recorded on the tablet and transcribed on the tablet, through sherpa-onnx. Engines are selectable &mdash; switching is a setting plus a model download, never a code change &mdash; and existing transcripts are never re-generated. Before an engine is locked in, the app runs an on-device benchmark for speed and accuracy.</p>
-
-      <div class="engines reveal">
-        <article class="engine">
-          <h3>Parakeet TDT 0.6B v3</h3>
-          <p class="engine-tag">Default rung</p>
-          <p>652&nbsp;MB encoder (int8). The most accurate candidate &mdash; but it may not load on low-memory tablets.</p>
+      <h2 class="section-title reveal">Private by construction, not by promise</h2>
+      <p class="section-intro reveal">These are not settings. They are the design &mdash; enforced by the code, not by willpower. Nothing about your work or your voice has to be trusted to a promise, because it never leaves the device that made it.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Offline first</h3>
+          <p>Reading, annotating, and note-taking never need a connection. The tablet works in airplane mode all day; the PC batches are the only online moments.</p>
         </article>
-        <article class="engine">
-          <h3>Whisper base / small</h3>
-          <p class="engine-tag">int8 builds</p>
-          <p>153&nbsp;MB / 358&nbsp;MB. Downloadable on the device when Parakeet won&rsquo;t load or misses the bar.</p>
+        <article class="card reveal">
+          <h3>Audio never leaves the tablet</h3>
+          <p>Voice recordings live only in the tablet&rsquo;s local audio folder. Returns are text transcriptions only &mdash; the PC companion rejects any package containing audio.</p>
         </article>
-        <article class="engine">
-          <h3>Moonshine tiny</h3>
-          <p class="engine-tag">118&nbsp;MB fallback</p>
-          <p>Smallest runnable fallback. In testing it proved too inaccurate &mdash; repeats and dropped words &mdash; so it is a last resort, not a default.</p>
+        <article class="card reveal">
+          <h3>Transcription on-device only</h3>
+          <p>Every voice note is transcribed on the tablet, offline, through sherpa-onnx. There is no PC transcription tier and no cloud tier. Not for processing, not in a return.</p>
         </article>
-        <article class="engine">
-          <h3>Zipformer small</h3>
-          <p class="engine-tag">Listed, not downloadable</p>
-          <p>Appears as an option, but it has no configured download source yet and needs model files added manually.</p>
+        <article class="card reveal">
+          <h3>Work and Personal stay separate</h3>
+          <p>Two fully separate data sets &mdash; own database, config, and packet folder each. Personal is local-only by design and never offers OneDrive, so personal packets can never land in the work OneDrive.</p>
         </article>
-      </div>
-
-      <div class="ladder reveal">
-        <h3>The fallback ladder</h3>
-        <ol class="ladder-list">
-          <li><strong>Rung 1 &mdash; Parakeet.</strong> Default. Best accuracy candidate.</li>
-          <li><strong>Rung 2 &mdash; Smaller sherpa-onnx model.</strong> If Parakeet misses the benchmark bar on speed or accuracy, step down to Whisper or a Moonshine-class model.</li>
-          <li><strong>Rung 3 &mdash; Smallest and fastest.</strong> Last resort for a usable offline transcript; accuracy limits are stated plainly, and a user edit pass becomes the expected final step.</li>
-        </ol>
-        <p class="ladder-note">There is no off-tablet rung. If transcription must move, it moves down the ladder &mdash; never to the PC, never to a cloud service.</p>
-      </div>
-
-      <div class="never reveal">
-        <h3>What transcription must never do</h3>
-        <ul>
-          <li>Never run on the PC or in a cloud service, under any flag.</li>
-          <li>Never overwrite a transcript you have edited.</li>
-          <li>Never summarise, clean up meaning, or re-order sentences.</li>
-          <li>Never block recording &mdash; capture always works, even with no model downloaded; transcription queues until one exists.</li>
-          <li>Never put audio in a return package, in any format, under any setting, with no exception.</li>
-        </ul>
+        <article class="card reveal">
+          <h3>Code only, never work data</h3>
+          <p>The repository holds code and the spec. No packets, documents, audio, transcripts, or anything from an employer system ever enters it.</p>
+        </article>
+        <article class="card reveal">
+          <h3>No account, no server, no analytics</h3>
+          <p>There is no Packet server, no Packet account, and no Packet analytics. The tablet&rsquo;s only model is the speech recogniser.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ANATOMY -->
-  <section class="section" id="anatomy">
+  <!-- UNDER THE HOOD -->
+  <section class="section section-tint" id="under-the-hood">
     <div class="wrap">
-      <h2 class="section-title reveal">What&rsquo;s inside a packet</h2>
-      <p class="section-intro reveal">A packet is a folder, not a single document &mdash; and it is built by a script, never assembled by hand. Every file is checksummed in <code>manifest.json</code>, so a partial copy is detectable on import. Packets are capped at 100 pages and 50&nbsp;MB, counting everything delivered. Abridged from spec &sect;8.</p>
-
-      <div class="anat-tabs reveal" aria-label="Packet folder layouts">
-        <button class="anat-tab is-active" aria-pressed="true" data-tab="pc">PC side &middot; OneDrive</button>
-        <button class="anat-tab" aria-pressed="false" data-tab="tablet">Tablet side</button>
-      </div>
-
-      <div class="anat-panels reveal">
-        <div class="anat-panel" id="anat-pc">
-<pre tabindex="0"><code>TabletPacket/
-  Out/                          &larr; packet_build writes here (PC &rarr; tablet)
-    2026-10-21_p1/
-      manifest.json             &larr; SHA-256 for every file
-      packet.pdf
-      packet_bundle.zip         &larr; verified before unzipping
-      items/  example-eco.pdf
-      text/   example-eco.txt   &larr; extracts with block IDs
-      pages/  example-eco/      &larr; pre-rendered page images
-  In/                           &larr; returns land here (tablet &rarr; PC)
-    2026-10-21_0942_example-doc/  (one folder per note)
-    _annotated/  _state/
-  Archive/  Sent/  Filed/
-  Logs/  build-log.txt  ingest-log.txt</code></pre>
-        </div>
-        <div class="anat-panel" id="anat-tablet" hidden>
-<pre tabindex="0"><code>TabletPacket/
-  Inbox/                        &larr; transports drop new packets here
-    2026-10-21_p1/  (same layout as PC Out)
-  Working/
-    2026-10-21_p1/
-      items/                    &larr; working copies; annotation attaches here
-      annotations/              &larr; per-item annotation layer JSON
-      audio-tmp/                &larr; in-progress recordings (crash recovery)
-  Outbox/                       &larr; return packages, ready to transport
-                                TEXT ONLY &mdash; no audio ever
-  LocalAudio/                   &larr; voice recordings; tablet-local only,
-                                never copied to Outbox or off the device
-  Archive/  Packets/  SentReturns/
-  app.db                        &larr; SQLite metadata and state</code></pre>
-        </div>
-      </div>
-
-      <ul class="anatomy-facts reveal">
-        <li><strong>Item 0</strong> opens every packet after the first: the previous block&rsquo;s notes, verbatim, plus unconfirmed proposals labelled as unconfirmed.</li>
-        <li><strong>Complete or nothing.</strong> A return package counts only when its manifest is present and every listed file is present with stable size &mdash; incomplete packages contribute IDs and missing-file status only, never partial text.</li>
-        <li><strong>Verified both ways.</strong> The tablet verifies every file against the manifest before importing; the PC refuses any return package containing audio.</li>
-      </ul>
+      <h2 class="section-title reveal">Under the hood</h2>
+      <p class="section-intro reveal">A packet is a folder, not a single document &mdash; built by a script, never assembled by hand, with every file checksummed in its manifest and packets capped at 100 pages and 50&nbsp;MB. Voice notes are transcribed on the tablet through sherpa-onnx; engines are selectable, Parakeet by default with smaller fallbacks if it misses the on-device benchmark bar, and existing transcripts are never re-generated. The full contracts, folder layouts, and engine details live in the spec.</p>
+      <p class="underhood-links reveal">
+        <a href="https://github.com/jshearin01/paper-packet/blob/main/spec/BUILD-SPEC.md" target="_blank" rel="noopener">Read the build spec</a>
+        <a href="https://github.com/jshearin01/paper-packet/blob/main/README.md" target="_blank" rel="noopener">Read the README</a>
+        <a href="https://github.com/jshearin01/paper-packet/blob/main/DEVELOPMENT.md" target="_blank" rel="noopener">Build status, honestly kept</a>
+      </p>
     </div>
   </section>
 
   <!-- DOWNLOAD -->
-  <section class="section section-tint" id="download">
+  <section class="section" id="download">
     <div class="wrap">
       <h2 class="section-title reveal">Download Packet</h2>
       <p class="section-intro reveal">The current release is <strong>v1.9.24</strong> &mdash; the reader-accuracy round plus the build fixes that got it compiling clean under the current Flutter toolchain. Install it as a standard Android app. No provisioning, no factory reset, no account.</p>
@@ -302,7 +244,7 @@
   </section>
 
   <!-- STATUS -->
-  <section class="section" id="status">
+  <section class="section section-tint" id="status">
     <div class="wrap">
       <h2 class="section-title reveal">Honest status</h2>
       <p class="section-intro reveal">What is verified, and what is not &mdash; yet. Nothing here claims a check passed that did not run.</p>
@@ -331,7 +273,7 @@
   </section>
 
   <!-- OPEN SOURCE -->
-  <section class="section section-tint" id="opensource">
+  <section class="section" id="opensource">
     <div class="wrap">
       <h2 class="section-title reveal">Open source, honestly kept</h2>
       <p class="section-intro reveal">Packet is MIT licensed. The repository is code and spec only &mdash; the audit before publication found no secrets, credentials, keys, or work data in the tree or the history, and the history was squashed to a single commit before going public.</p>
